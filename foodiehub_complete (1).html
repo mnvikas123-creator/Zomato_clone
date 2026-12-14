@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#e23744">
+<title>FoodieHub | Smart Food Ordering</title>
+<style>
+:root{--red:#e23744;--red2:#c91f32;--bg:#fafafa;--surface:#fff;--text:#252525;--muted:#737373;--line:#e9e9e9;--soft:#fff0f1;--green:#218838;--shadow:0 5px 22px #0000000d}
+*{box-sizing:border-box;margin:0;padding:0}html{scroll-behavior:smooth}body{font-family:Arial,Helvetica,sans-serif;background:var(--bg);color:var(--text);line-height:1.5;transition:.2s}body.dark{--bg:#151515;--surface:#222;--text:#f4f4f4;--muted:#b5b5b5;--line:#393939;--soft:#392326;--shadow:0 5px 22px #0004}
+button,input,select,textarea{font:inherit}button{border:0;cursor:pointer}.btn{background:var(--red);color:white;padding:10px 15px;border-radius:8px;font-weight:600}.btn:hover{background:var(--red2)}.btn.light{background:var(--soft);color:var(--red)}.btn.gray{background:#666;color:#fff}.btn.small{padding:7px 10px;font-size:13px}.wrap{max-width:1200px;margin:auto;padding:0 22px}
+header{position:sticky;top:0;z-index:20;background:var(--surface);box-shadow:var(--shadow);border-bottom:1px solid var(--line)}
+.nav{max-width:1200px;margin:auto;padding:13px 22px;display:flex;align-items:center;gap:18px;justify-content:space-between}.brand{font-size:27px;font-weight:800;color:var(--red);white-space:nowrap}.brand span{color:var(--text)}.navlinks{display:flex;gap:5px;flex-wrap:wrap;justify-content:center}.navlinks button{background:transparent;color:var(--text);padding:9px 10px;border-radius:7px}.navlinks button.active,.navlinks button:hover{background:var(--soft);color:var(--red)}.navright{display:flex;gap:8px;align-items:center}.iconbtn{background:var(--soft);color:var(--red);padding:9px 11px;border-radius:8px}
+main{min-height:70vh}.page{display:none;padding:28px 0 45px}.page.active{display:block}.hero{border-radius:18px;min-height:300px;padding:45px 7%;display:flex;flex-direction:column;justify-content:center;color:white;background:linear-gradient(90deg,#180b0bdc,#180b0b55),url('https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=1600') center/cover}.hero h1{font-size:clamp(30px,5vw,52px);max-width:650px;line-height:1.12;margin-bottom:12px}.hero p{font-size:17px;margin-bottom:20px}.searchbar{display:flex;background:white;padding:6px;border-radius:10px;max-width:620px;gap:6px}.searchbar input{flex:1;min-width:0;border:0;outline:0;padding:10px;color:#222}.sectionhead{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:28px 0 16px}.sectionhead h2{font-size:24px}.muted{color:var(--muted)}.chips{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0 20px}.chip{border:1px solid var(--line);background:var(--surface);color:var(--text);padding:8px 13px;border-radius:22px}.chip.active,.chip:hover{border-color:var(--red);color:var(--red);background:var(--soft)}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:19px}.card{background:var(--surface);border:1px solid var(--line);border-radius:13px;overflow:hidden;box-shadow:var(--shadow);transition:.2s}.card:hover{transform:translateY(-3px)}.card img{width:100%;height:175px;object-fit:cover;display:block;background:#eee}.cardbody{padding:14px}.cardbody h3{font-size:18px;margin-bottom:5px}.row{display:flex;align-items:center;justify-content:space-between;gap:10px}.rating{background:var(--green);color:white;border-radius:5px;padding:3px 7px;font-size:13px;font-weight:bold}.meta{color:var(--muted);font-size:13px;margin:8px 0}.cardactions{display:flex;gap:8px;margin-top:12px}.cardactions button{flex:1}.categoryrow{display:grid;grid-template-columns:repeat(6,1fr);gap:15px}.category{background:var(--surface);border:1px solid var(--line);border-radius:12px;text-align:center;padding:12px;cursor:pointer}.category img{width:75px;height:75px;border-radius:50%;object-fit:cover}.category b{display:block;margin-top:7px}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:20px;box-shadow:var(--shadow);margin-bottom:18px}.two{display:grid;grid-template-columns:1fr 1fr;gap:18px}.three{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}.formrow{display:flex;gap:10px;flex-wrap:wrap;margin:12px 0}.field{padding:11px 12px;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--text);min-width:0}.field:focus{outline:2px solid #e2374440;border-color:var(--red)}.formrow .field{flex:1}.label{display:block;font-size:13px;font-weight:bold;margin:10px 0 5px}.empty{padding:28px;text-align:center;color:var(--muted);background:var(--surface);border:1px dashed var(--line);border-radius:12px}
+.offer{background:linear-gradient(120deg,#ffe3d0,#fff0f1);color:#8c2630;padding:22px;border-radius:13px}.offer h3{font-size:21px}.menuitem{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:16px 0;border-bottom:1px solid var(--line)}.menuitem:last-child{border:0}.menuitem p{font-size:13px;color:var(--muted)}.menuprice{font-weight:bold;margin:5px 0}.restaurantbanner{display:grid;grid-template-columns:1.1fr 1fr;gap:20px;align-items:center}.restaurantbanner img{width:100%;height:230px;object-fit:cover;border-radius:12px}
+.cartline,.orderline,.addressline{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}.cartline:last-child,.orderline:last-child{border:0}.qty{display:flex;align-items:center;gap:8px}.qty button{width:27px;height:27px;border-radius:6px;background:var(--soft);color:var(--red);font-weight:bold}.total{font-size:21px;font-weight:bold}.status{display:inline-block;background:#e8f7ec;color:#16752e;padding:5px 9px;border-radius:20px;font-size:12px;font-weight:bold}
+.tracksteps{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:22px 0}.step{padding:12px 5px;text-align:center;border-radius:9px;background:var(--bg);border:1px solid var(--line);font-size:13px}.step.done{background:#e6f6e9;color:#176c2c;border-color:#b6e4c0}.step .emoji{font-size:22px;display:block;margin-bottom:5px}
+.wheelwrap{display:flex;flex-direction:column;align-items:center;gap:15px}.wheel{width:220px;height:220px;border-radius:50%;border:8px solid var(--surface);box-shadow:0 0 0 3px var(--red);display:grid;place-items:center;background:conic-gradient(#e23744 0 25%,#ffb44d 25% 50%,#5c9ded 50% 75%,#45b879 75%);color:white;font-size:23px;font-weight:bold;text-align:center}
+.stars button{font-size:25px;background:transparent;color:#bbb;padding:2px}.stars button.selected{color:#ffb400}
+footer{background:#202020;color:white;padding:30px 22px;text-align:center}footer p{color:#bbb;margin-top:7px}
+.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#222;color:white;padding:12px 18px;border-radius:9px;z-index:50;display:none;box-shadow:var(--shadow);max-width:90%;text-align:center}
+@media(max-width:900px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.categoryrow{grid-template-columns:repeat(3,1fr)}.nav{flex-wrap:wrap}.navlinks{order:3;width:100%}}
+@media(max-width:600px){.wrap{padding:0 14px}.nav{padding:11px 14px;gap:10px}.brand{font-size:23px}.navlinks{justify-content:flex-start;overflow-x:auto;flex-wrap:nowrap}.navlinks button{white-space:nowrap;font-size:13px}.navright{margin-left:auto}.grid,.two,.three{grid-template-columns:1fr}.categoryrow{grid-template-columns:repeat(3,1fr);gap:8px}.category{padding:8px 4px}.category img{width:58px;height:58px}.hero{min-height:270px;padding:28px 20px}.hero h1{font-size:32px}.searchbar{width:100%}.sectionhead{align-items:flex-start;flex-direction:column}.restaurantbanner{grid-template-columns:1fr}.tracksteps{grid-template-columns:repeat(2,1fr)}.cartline{align-items:flex-start;flex-wrap:wrap}}
+</style>
+</head>
+<body>
+<header>
+  <div class="nav">
+    <div class="brand">Foodie<span>Hub</span> 🍔</div>
+    <div class="navlinks" id="navlinks">
+      <button class="active" data-page="home">Home</button>
+      <button data-page="restaurants">Restaurants</button>
+      <button data-page="offers">Offers</button>
+      <button data-page="group">Group Order</button>
+      <button data-page="orders">My Orders</button>
+      <button data-page="rewards">Rewards & Wallet</button>
+      <button data-page="profile">Profile</button>
+    </div>
+    <div class="navright">
+      <button class="iconbtn" id="themeBtn" title="Toggle dark mode">🌙</button>
+      <button class="btn small" data-goto="cart">🛒 <span id="cartCount">0</span></button>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <!-- HOME -->
+  <section class="page active" id="home">
+    <div class="hero">
+      <h1>Good food. Great mood. Delivered.</h1>
+      <p>Discover local favourites, smart picks and delicious deals.</p>
+      <div class="searchbar">
+        <input id="homeSearch" placeholder="Search restaurants, dishes or cuisine">
+        <button class="btn" id="homeSearchBtn">Search</button>
+      </div>
+    </div>
+    <div class="sectionhead"><h2>Explore by category</h2><span class="muted">Find what you're craving</span></div>
+    <div class="categoryrow" id="categoryRow"></div>
+    <div class="sectionhead"><h2>Today's special offer</h2><button class="btn light" data-goto="offers">View all offers</button></div>
+    <div class="offer"><h3>🎓 Student Feast – 20% off</h3><p>Use code <b>STUDENT20</b> on your demo order. A little treat for big study days!</p></div>
+    <div class="sectionhead"><h2>Recommended for you</h2><button class="btn light" id="recommendBtn">✨ Refresh picks</button></div>
+    <div class="grid" id="homeRestaurants"></div>
+    <div class="sectionhead"><h2>Not sure what to eat?</h2></div>
+    <div class="panel two">
+      <div><h3>🎲 Surprise Me</h3><p class="muted">Let FoodieHub choose a dish for you.</p><br><button class="btn" id="surpriseBtn">Pick my food</button><p id="surpriseResult" style="margin-top:12px;font-weight:bold"></p></div>
+      <div><h3>💰 Budget Finder</h3><p class="muted">Discover options within your spending limit.</p><div class="formrow"><select class="field" id="budgetSelect"><option value="100">Under ₹100</option><option value="150">Under ₹150</option><option value="200" selected>Under ₹200</option><option value="300">Under ₹300</option><option value="500">Under ₹500</option></select><button class="btn" id="budgetBtn">Find food</button></div></div>
+    </div>
+  </section>
+
+  <!-- RESTAURANTS -->
+  <section class="page" id="restaurants">
+    <div class="sectionhead"><div><h2>Restaurants near you</h2><p class="muted">Browse our demo restaurant collection.</p></div></div>
+    <div class="panel">
+      <div class="formrow">
+        <input class="field" id="restaurantSearch" placeholder="Search restaurant, dish or cuisine">
+        <select class="field" id="cuisineFilter"><option value="all">All cuisines</option><option>Indian</option><option>Pizza</option><option>Burger</option><option>Chinese</option><option>Healthy</option></select>
+        <select class="field" id="priceFilter"><option value="all">Any price</option><option value="100">Under ₹100</option><option value="150">Under ₹150</option><option value="200">Under ₹200</option><option value="300">Under ₹300</option></select>
+        <select class="field" id="sortFilter"><option value="recommended">Recommended</option><option value="rating">Top rated</option><option value="price">Price: low to high</option></select>
+      </div>
+      <div class="chips">
+        <button class="chip active" data-quick="all">All</button><button class="chip" data-quick="veg">Veg only</button><button class="chip" data-quick="nonveg">Non-veg</button><button class="chip" data-quick="fast">Under 30 min</button>
+      </div>
+    </div>
+    <div class="grid" id="restaurantGrid"></div>
+  </section>
+
+  <!-- RESTAURANT DETAIL -->
+  <section class="page" id="detail">
+    <button class="btn light" data-goto="restaurants">← Back to restaurants</button>
+    <div id="detailContent" style="margin-top:18px"></div>
+  </section>
+
+  <!-- OFFERS -->
+  <section class="page" id="offers">
+    <div class="sectionhead"><div><h2>Offers made for food lovers 🎁</h2><p class="muted">Apply a demo coupon to your next checkout.</p></div></div>
+    <div class="grid" id="offersGrid"></div>
+  </section>
+
+  <!-- CART -->
+  <section class="page" id="cart">
+    <div class="sectionhead"><div><h2>Your cart 🛒</h2><p class="muted">Review your delicious choices.</p></div></div>
+    <div class="two">
+      <div class="panel"><div id="cartItems"></div></div>
+      <div class="panel">
+        <h3>Bill summary</h3><br>
+        <div class="row"><span class="muted">Item total</span><b id="itemTotal">₹0</b></div><br>
+        <div class="row"><span class="muted">Delivery fee</span><b id="deliveryFee">₹25</b></div><br>
+        <div class="row"><span class="muted">Discount</span><b id="discountAmount">₹0</b></div><hr style="border:0;border-top:1px solid var(--line);margin:15px 0">
+        <div class="row total"><span>To pay</span><span id="grandTotal">₹0</span></div><br>
+        <label class="label" for="couponInput">Coupon code</label>
+        <div class="formrow"><input class="field" id="couponInput" placeholder="Enter coupon"><button class="btn" id="applyCoupon">Apply</button></div>
+        <p class="muted" id="couponMessage" style="font-size:13px"></p><br>
+        <button class="btn" style="width:100%" id="checkoutBtn">Place demo order</button>
+        <p class="muted" style="font-size:12px;margin-top:10px">Demo only. No payment is collected.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ORDER TRACKING -->
+  <section class="page" id="orders">
+    <div class="sectionhead"><div><h2>My orders & tracking 📦</h2><p class="muted">Follow the progress of your demo orders.</p></div></div>
+    <div id="ordersList"></div>
+  </section>
+
+  <!-- REWARDS -->
+  <section class="page" id="rewards">
+    <div class="sectionhead"><div><h2>Foodie Rewards & Wallet 🏆</h2><p class="muted">Earn points and use them for demo rewards.</p></div></div>
+    <div class="three">
+      <div class="panel"><p class="muted">Your reward points</p><h1 id="pointsBalance">0</h1><p class="muted">100 points = ₹10 demo wallet credit</p></div>
+      <div class="panel"><p class="muted">Wallet balance</p><h1 id="walletBalance">₹0</h1><p class="muted">Demo credits only</p></div>
+      <div class="panel"><p class="muted">Member level</p><h1 id="memberLevel">Foodie</h1><p class="muted">Order more to level up</p></div>
+    </div>
+    <div class="panel">
+      <h3>Redeem your points</h3><p class="muted">Redeem 100 points for ₹10 wallet credit.</p><br>
+      <button class="btn" id="redeemBtn">Redeem 100 points</button>
+      <p id="redeemMessage" class="muted" style="margin-top:10px"></p>
+    </div>
+    <div class="panel"><h3>Lucky Spin Wheel 🎡</h3><p class="muted">Spin once per page session to win a demo reward.</p><br>
+      <div class="wheelwrap"><div class="wheel" id="wheel">FOODIE<br>LUCK</div><button class="btn" id="spinBtn">Spin the wheel</button><h3 id="spinResult"></h3></div>
+    </div>
+  </section>
+
+  <!-- GROUP ORDER -->
+  <section class="page" id="group">
+    <div class="sectionhead"><div><h2>Group order & split bill 👥</h2><p class="muted">Plan a shared meal with friends or classmates.</p></div></div>
+    <div class="two">
+      <div class="panel">
+        <h3>Create your group</h3>
+        <label class="label">Group name</label><input class="field" id="groupName" placeholder="Example: Lunch with classmates" style="width:100%">
+        <label class="label">Add participant name</label><div class="formrow"><input class="field" id="participantName" placeholder="Friend's name"><button class="btn" id="addParticipant">Add person</button></div>
+        <div id="participants"><p class="muted">Participants: You</p></div>
+      </div>
+      <div class="panel">
+        <h3>Split a bill</h3>
+        <label class="label">Total group bill (₹)</label><input class="field" id="groupBill" type="number" min="0" placeholder="Enter total bill" style="width:100%">
+        <br><br><button class="btn" id="splitBill">Calculate split</button>
+        <h2 id="splitResult" style="margin-top:18px"></h2>
+        <p class="muted" id="splitNote"></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROFILE -->
+  <section class="page" id="profile">
+    <div class="sectionhead"><div><h2>Your Foodie Profile 👤</h2><p class="muted">Manage your demo account and saved addresses.</p></div></div>
+    <div class="two">
+      <div class="panel">
+        <h3>Personal information</h3>
+        <label class="label">Your name</label><input class="field" id="profileName" placeholder="Enter your name" style="width:100%">
+        <label class="label">Email address</label><input class="field" id="profileEmail" type="email" placeholder="Enter email" style="width:100%">
+        <br><br><button class="btn" id="saveProfile">Save profile</button><p id="profileMessage" class="muted" style="margin-top:10px"></p>
+      </div>
+      <div class="panel">
+        <h3>Saved delivery addresses</h3>
+        <div class="formrow"><input class="field" id="addressInput" placeholder="Home / College / Other"><button class="btn" id="addAddress">Add</button></div>
+        <div id="addressList"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- REVIEWS -->
+  <section class="page" id="reviews">
+    <div class="sectionhead"><div><h2>Reviews & ratings ⭐</h2><p class="muted">Share feedback about your FoodieHub experience.</p></div></div>
+    <div class="panel">
+      <label class="label">Choose restaurant</label><select class="field" id="reviewRestaurant" style="width:100%"></select>
+      <label class="label">Your rating</label><div class="stars" id="starPicker"><button data-star="1">★</button><button data-star="2">★</button><button data-star="3">★</button><button data-star="4">★</button><button data-star="5">★</button></div>
+      <label class="label">Your review</label><textarea class="field" id="reviewText" rows="3" style="width:100%" placeholder="Tell us what you liked..."></textarea><br><br>
+      <button class="btn" id="submitReview">Submit review</button>
+    </div>
+    <div id="reviewList"></div>
+  </section>
+</main>
+
+<footer><div class="brand">FoodieHub 🍔</div><p>Discover • Order • Enjoy</p><p>Responsive Web Design mini project · Demo application</p><p>© 2026 FoodieHub. Not affiliated with Zomato.</p></footer>
+<div class="toast" id="toast"></div>
+
+<script>
+// Demo data. Replace these sample restaurants and prices with your own.
+const restaurants = [
+ {id:1,name:"Dosa District",cuisine:"Indian",type:"veg",rating:4.7,time:20,price:90,desc:"South Indian favourites, crispy dosas and comforting meals.",img:"https://images.unsplash.com/photo-1589301760014-d929f3979dbc?w=700",menu:[["Masala Dosa",90],["Idli Vada",65],["South Indian Meals",150],["Filter Coffee",35]]},
+ {id:2,name:"Pizza Palette",cuisine:"Pizza",type:"veg",rating:4.5,time:30,price:160,desc:"Freshly baked pizzas with delicious toppings.",img:"https://images.unsplash.com/photo-1513104890138-7c749659a591?w=700",menu:[["Margherita Pizza",160],["Farmhouse Pizza",230],["Garlic Bread",95],["Pasta",145]]},
+ {id:3,name:"Burger Barn",cuisine:"Burger",type:"nonveg",rating:4.3,time:25,price:110,desc:"Juicy burgers, crispy fries and tasty sides.",img:"https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=700",menu:[["Veg Burger",90],["Chicken Burger",140],["Cheese Burger",125],["French Fries",85]]},
+ {id:4,name:"Wok & Roll",cuisine:"Chinese",type:"nonveg",rating:4.4,time:35,price:180,desc:"Noodles, rice bowls and Indo-Chinese classics.",img:"https://images.unsplash.com/photo-1569718212165-3a8278d5f624?w=700",menu:[["Veg Hakka Noodles",140],["Chicken Noodles",190],["Fried Rice",150],["Manchurian",160]]},
+ {id:5,name:"Green Bowl",cuisine:"Healthy",type:"veg",rating:4.8,time:18,price:120,desc:"Fresh salads, nourishing bowls and wholesome bites.",img:"https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=700",menu:[["Garden Salad",120],["Paneer Bowl",170],["Fruit Bowl",100],["Veg Wrap",130]]},
+ {id:6,name:"Spice Route",cuisine:"Indian",type:"nonveg",rating:4.6,time:32,price:210,desc:"Aromatic biryani and flavour-packed Indian dishes.",img:"https://images.unsplash.com/photo-1565557623262-b51c2513a641?w=700",menu:[["Veg Biryani",160],["Chicken Biryani",220],["Paneer Curry",180],["Butter Naan",40]]},
+ {id:7,name:"Taco Town",cuisine:"Mexican",type:"veg",rating:4.2,time:22,price:130,desc:"Colourful tacos, wraps and Mexican-inspired snacks.",img:"https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?w=700",menu:[["Veg Taco",130],["Bean Burrito",160],["Nachos",110]]}
+];
+// Correct a sample image URL for the final restaurant.
+restaurants[6].img="https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?w=700";
+restaurants[6].img="https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?w=700";
+
+let cart=[],orders=[],participants=["You"],addresses=[],reviews=[],points=0,wallet=0,selectedStars=5,appliedCoupon="",spinUsed=false,activeQuick="all",currentRestaurant=null;
+const $=id=>document.getElementById(id);
+function toast(msg){const t=$("toast");t.textContent=msg;t.style.display="block";clearTimeout(toast.timer);toast.timer=setTimeout(()=>t.style.display="none",2600)}
+function money(n){return "₹"+Math.round(n)}
+function showPage(id){document.querySelectorAll(".page").forEach(p=>p.classList.toggle("active",p.id===id));document.querySelectorAll("[data-page]").forEach(b=>b.classList.toggle("active",b.dataset.page===id));if(id==="cart")renderCart();if(id==="orders")renderOrders();if(id==="rewards")renderRewards();if(id==="profile")renderProfile();if(id==="reviews")renderReviews();window.scrollTo({top:0,behavior:"smooth"})}
+document.querySelectorAll("[data-page]").forEach(b=>b.addEventListener("click",()=>showPage(b.dataset.page)));
+document.querySelectorAll("[data-goto]").forEach(b=>b.addEventListener("click",()=>showPage(b.dataset.goto)));
+$("themeBtn").onclick=()=>{document.body.classList.toggle("dark");$("themeBtn").textContent=document.body.classList.contains("dark")?"☀️":"🌙"};
+function card(r){return `<article class="card"><img src="${r.img}" alt="${r.name}" loading="lazy"><div class="cardbody"><div class="row"><h3>${r.name}</h3><span class="rating">${r.rating} ★</span></div><p class="muted">${r.desc}</p><div class="meta">${r.cuisine} · ${r.time} min · ${r.type==="veg"?"🟢 Veg":"🔴 Non-veg"}</div><div class="row"><b>From ${money(r.price)}</b><button class="btn small" onclick="openRestaurant(${r.id})">View menu</button></div></div></article>`}
+function renderCards(){ $("restaurantGrid").innerHTML=restaurants.map(card).join("");$("homeRestaurants").innerHTML=restaurants.slice(0,3).map(card).join("")}
+function renderCategories(){const cats=[["Pizza","🍕"],["Burger","🍔"],["Indian","🍛"],["Chinese","🥡"],["Healthy","🥗"],["Mexican","🌮"]];$("categoryRow").innerHTML=cats.map(([c,e])=>`<div class="category" data-cat="${c}"><div style="font-size:35px">${e}</div><b>${c}</b></div>`).join("");document.querySelectorAll("[data-cat]").forEach(el=>el.onclick=()=>{showPage("restaurants");$("cuisineFilter").value=el.dataset.cat;$("restaurantSearch").value="";filterRestaurants()})}
+function filterRestaurants(){let q=$("restaurantSearch").value.toLowerCase(),c=$("cuisineFilter").value,p=$("priceFilter").value,s=$("sortFilter").value;let list=restaurants.filter(r=>(r.name+" "+r.cuisine+" "+r.desc+" "+r.menu.flat().join(" ")).toLowerCase().includes(q)&&(c==="all"||r.cuisine===c)&&(p==="all"||r.price<=+p));if(activeQuick==="veg")list=list.filter(r=>r.type==="veg");if(activeQuick==="nonveg")list=list.filter(r=>r.type==="nonveg");if(activeQuick==="fast")list=list.filter(r=>r.time<=30);if(s==="rating")list.sort((a,b)=>b.rating-a.rating);if(s==="price")list.sort((a,b)=>a.price-b.price);$("restaurantGrid").innerHTML=list.length?list.map(card).join(""):'<div class="empty">No restaurants match. Try changing your filters.</div>'}
+["restaurantSearch","cuisineFilter","priceFilter","sortFilter"].forEach(id=>$(id).addEventListener(id==="restaurantSearch"?"input":"change",filterRestaurants));
+document.querySelectorAll("[data-quick]").forEach(b=>b.onclick=()=>{activeQuick=b.dataset.quick;document.querySelectorAll("[data-quick]").forEach(x=>x.classList.toggle("active",x===b));filterRestaurants()});
+function openRestaurant(id){currentRestaurant=restaurants.find(r=>r.id===id);$("detailContent").innerHTML=`<div class="restaurantbanner panel"><img src="${currentRestaurant.img}" alt="${currentRestaurant.name}"><div><h1>${currentRestaurant.name}</h1><p class="muted">${currentRestaurant.desc}</p><br><p>⭐ ${currentRestaurant.rating} · ${currentRestaurant.cuisine} · ${currentRestaurant.time} min</p><p>${currentRestaurant.type==="veg"?"🟢 Vegetarian options":"🍗 Vegetarian and non-vegetarian options"}</p></div></div><h2 style="margin:25px 0 10px">Menu</h2><div class="panel">${currentRestaurant.menu.map((m,i)=>`<div class="menuitem"><div><b>${m[0]}</b><p>Freshly prepared · FoodieHub special</p><div class="menuprice">${money(m[1])}</div></div><button class="btn small" onclick="addToCart(${currentRestaurant.id},${i})">Add +</button></div>`).join("")}</div>`;showPage("detail")}
+function addToCart(id,index){let r=restaurants.find(x=>x.id===id),m=r.menu[index];addItem(m[0],m[1],r.name)}
+function addItem(name,price,restaurant){let found=cart.find(x=>x.name===name);if(found)found.qty++;else cart.push({name,price,restaurant,qty:1});renderCart();toast(name+" added to cart")}
+function renderCart(){let html=cart.map((x,i)=>`<div class="cartline"><div><b>${x.name}</b><p class="muted">${x.restaurant||"FoodieHub"}</p><b>${money(x.price*x.qty)}</b></div><div class="qty"><button onclick="changeQty(${i},-1)">−</button>${x.qty}<button onclick="changeQty(${i},1)">+</button><button class="btn small gray" onclick="removeCart(${i})">×</button></div></div>`).join("");$("cartItems").innerHTML=html||'<div class="empty">Your cart is empty. Explore restaurants to add something tasty!</div>';$("cartCount").textContent=cart.reduce((s,x)=>s+x.qty,0);let sub=cart.reduce((s,x)=>s+x.price*x.qty,0),fee=sub?25:0,disc=appliedCoupon==="STUDENT20"?Math.round(sub*.2):appliedCoupon==="FOODIE10"?Math.round(sub*.1):0;$("itemTotal").textContent=money(sub);$("deliveryFee").textContent=money(fee);$("discountAmount").textContent="-"+money(disc);$("grandTotal").textContent=money(Math.max(0,sub+fee-disc))}
+function changeQty(i,n){cart[i].qty+=n;if(cart[i].qty<=0)cart.splice(i,1);renderCart()}function removeCart(i){cart.splice(i,1);renderCart()}
+$("applyCoupon").onclick=()=>{let code=$("couponInput").value.trim().toUpperCase();if(["STUDENT20","FOODIE10"].includes(code)){appliedCoupon=code;$("couponMessage").textContent=code+" applied successfully!";renderCart()}else{$("couponMessage").textContent="Invalid demo coupon. Try STUDENT20 or FOODIE10.";appliedCoupon="" ;renderCart()}};
+$("checkoutBtn").onclick=()=>{if(!cart.length)return toast("Your cart is empty");let sub=cart.reduce((s,x)=>s+x.price*x.qty,0),fee=25,disc=appliedCoupon==="STUDENT20"?Math.round(sub*.2):appliedCoupon==="FOODIE10"?Math.round(sub*.1):0,total=sub+fee-disc;orders.unshift({id:Date.now(),items:cart.map(x=>({...x})),total,status:0,created:new Date().toLocaleString()});points+=Math.floor(total/10);cart=[];appliedCoupon="";renderCart();renderRewards();showPage("orders");toast("Demo order placed! Points earned: "+Math.floor(total/10))};
+function renderOrders(){if(!orders.length){$("ordersList").innerHTML='<div class="empty">No orders yet. Place a demo order to see tracking here.</div>';return}$("ordersList").innerHTML=orders.map(o=>`<div class="panel"><div class="row"><h3>Order #${String(o.id).slice(-6)}</h3><span class="status">${["Confirmed","Preparing","Out for delivery","Delivered"][o.status]}</span></div><p class="muted">${o.created}</p><p>${o.items.map(x=>x.name+" × "+x.qty).join(", ")}</p><div class="tracksteps">${[["🧾","Confirmed"],["👨‍🍳","Preparing"],["🛵","On the way"],["🏠","Delivered"]].map((s,i)=>`<div class="step ${i<=o.status?"done":""}"><span class="emoji">${s[0]}</span>${s[1]}</div>`).join("")}</div><div class="row"><b>Total: ${money(o.total)}</b><button class="btn small" onclick="advanceOrder(${o.id})">${o.status===3?"Completed":"Advance demo status"}</button></div></div>`).join("")}
+function advanceOrder(id){let o=orders.find(x=>x.id===id);if(o.status<3)o.status++;renderOrders();toast("Order status: "+["Confirmed","Preparing","Out for delivery","Delivered"][o.status])}
+function renderOffers(){$("offersGrid").innerHTML=[["🎓 Student Feast","20% off your order","STUDENT20"],["🍟 Foodie Treat","10% off your order","FOODIE10"],["🚴 Delivery Day","Demo free delivery offer","FREERIDE"]].map(x=>`<div class="panel"><h2>${x[0]}</h2><p class="muted">${x[1]}</p><br><b>${x[2]}</b><br><br><button class="btn small" onclick="copyCoupon('${x[2]}')">Copy code</button></div>`).join("")}
+function copyCoupon(code){$("couponInput").value=code;showPage("cart");toast("Coupon copied into cart field")}
+function renderRewards(){$("pointsBalance").textContent=points;$("walletBalance").textContent=money(wallet);$("memberLevel").textContent=points>=500?"Gold Foodie":points>=200?"Silver Foodie":"Foodie"}
+$("redeemBtn").onclick=()=>{if(points<100){$("redeemMessage").textContent="You need at least 100 points to redeem.";return}points-=100;wallet+=10;$("redeemMessage").textContent="₹10 demo wallet credit added!";renderRewards()};
+$("spinBtn").onclick=()=>{if(spinUsed)return toast("You have already used your spin in this session!");spinUsed=true;let prizes=[["5% discount",5],["10 Foodie points",10],["Free delivery",0],["Better luck next time",0],["₹10 wallet credit",0]];let p=prizes[Math.floor(Math.random()*prizes.length)];if(p[0].includes("points"))points+=p[1];if(p[0].includes("wallet"))wallet+=10;if(p[0].includes("discount"))appliedCoupon="FOODIE10";$("spinResult").textContent="🎉 You won: "+p[0];$("spinBtn").disabled=true;$("spinBtn").textContent="Spin used";renderRewards()};
+$("recommendBtn").onclick=()=>{let picks=[...restaurants].sort(()=>Math.random()-.5).slice(0,3);$("homeRestaurants").innerHTML=picks.map(card).join("");toast("Fresh picks just for you!")};
+$("surpriseBtn").onclick=()=>{let r=restaurants[Math.floor(Math.random()*restaurants.length)],m=r.menu[Math.floor(Math.random()*r.menu.length)];$("surpriseResult").textContent="Try "+m[0]+" at "+r.name+" – "+money(m[1]);$("surpriseResult").onclick=()=>addItem(m[0],m[1],r.name)};
+$("budgetBtn").onclick=()=>{let b=+$("budgetSelect").value,items=restaurants.filter(r=>r.price<=b);showPage("restaurants");$("restaurantSearch").value="";$("cuisineFilter").value="all";$("priceFilter").value=String(b);activeQuick="all";filterRestaurants();toast(items.length+" restaurants found under "+money(b))};
+$("homeSearchBtn").onclick=()=>{showPage("restaurants");$("restaurantSearch").value=$("homeSearch").value;filterRestaurants()};
+function renderParticipants(){$("participants").innerHTML="<b>Participants ("+participants.length+")</b><p>"+participants.join(", ")+"</p>"}
+$("addParticipant").onclick=()=>{let n=$("participantName").value.trim();if(!n)return toast("Enter a participant name");participants.push(n);$("participantName").value="";renderParticipants()};
+$("splitBill").onclick=()=>{let bill=+$("groupBill").value;if(!bill||bill<0)return toast("Enter a valid bill amount");let each=bill/participants.length;$("splitResult").textContent=money(each)+" per person";$("splitNote").textContent="Split equally between "+participants.length+" people: "+participants.join(", ")};
+$("saveProfile").onclick=()=>{localStorage.setItem("fhName",$("profileName").value);localStorage.setItem("fhEmail",$("profileEmail").value);$("profileMessage").textContent="Profile saved on this browser.";toast("Profile saved")};
+function renderProfile(){$("profileName").value=localStorage.getItem("fhName")||"";$("profileEmail").value=localStorage.getItem("fhEmail")||"";$("addressList").innerHTML=addresses.length?addresses.map((a,i)=>`<div class="addressline"><span>📍 ${escapeHTML(a)}</span><button class="btn small gray" onclick="removeAddress(${i})">Remove</button></div>`).join(""):'<p class="muted">No saved addresses yet.</p>'}
+$("addAddress").onclick=()=>{let a=$("addressInput").value.trim();if(!a)return toast("Enter an address label or location");addresses.push(a);$("addressInput").value="";renderProfile();toast("Address saved")};
+function removeAddress(i){addresses.splice(i,1);renderProfile()}
+function escapeHTML(s){return s.replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function renderReviews(){$("reviewRestaurant").innerHTML=restaurants.map(r=>`<option>${r.name}</option>`).join("");$("reviewList").innerHTML=reviews.length?reviews.map(r=>`<div class="panel"><b>${escapeHTML(r.restaurant)}</b> · <span style="color:#f5a623">${"★".repeat(r.stars)}</span><p>${escapeHTML(r.text)}</p></div>`).join(""):'<p class="muted">No reviews yet. Be the first to share feedback!</p>'}
+document.querySelectorAll("[data-star]").forEach(b=>b.onclick=()=>{selectedStars=+b.dataset.star;document.querySelectorAll("[data-star]").forEach(x=>x.classList.toggle("selected",+x.dataset.star<=selectedStars))});
+document.querySelectorAll("[data-star]").forEach(x=>x.classList.toggle("selected",+x.dataset.star<=selectedStars));
+$("submitReview").onclick=()=>{let text=$("reviewText").value.trim();if(!text)return toast("Please write a short review");reviews.unshift({restaurant:$("reviewRestaurant").value,stars:selectedStars,text});$("reviewText").value="";renderReviews();toast("Thanks for your feedback!")};
+renderCategories();renderCards();renderOffers();renderCart();renderParticipants();renderProfile();renderReviews();renderRewards();
+</script>
+</body>
+</html>
